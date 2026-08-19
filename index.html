@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BANKLOT Rent A Car | Araç Kiralama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#151A19;
+    --petrol:#10262E;
+    --petrol-2:#173640;
+    --sand:#F3EEE3;
+    --sand-2:#EAE2CF;
+    --rust:#962be2;
+    --rust-dark:#1ec260;
+    --steel:#5C7480;
+    --line:#D8CFB8;
+    --white:#FFFDF8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--sand);
+    color:var(--ink);
+    font-family:'Work Sans',sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    line-height:1.05;
+  }
+  .mono{font-family:'Space Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  @media(max-width:640px){.wrap{padding:0 18px;}}
+
+  /* ---------- Route line signature element ---------- */
+  .route{
+    position:relative;
+  }
+  .route::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:0;
+    bottom:0;
+    width:0;
+    border-left:3px dashed rgba(21,26,25,0.14);
+    transform:translateX(-50%);
+    z-index:0;
+  }
+  @media(max-width:900px){.route::before{display:none;}}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,238,227,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;max-width:1180px;margin:0 auto;
+  }
+  .logo{
+    font-family:'Oswald',sans-serif;font-weight:700;font-size:22px;
+    letter-spacing:0.03em;text-transform:uppercase;
+    display:flex;align-items:center;gap:8px;
+  }
+  .logo span{color:var(--rust);}
+  .navlinks{display:flex;gap:28px;font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:0.05em;}
+  .navlinks a{opacity:0.75;transition:opacity .2s;}
+  .navlinks a:hover{opacity:1;}
+  .nav-cta{
+    display:flex;gap:10px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 20px;border-radius:3px;
+    font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;
+    border:1.5px solid transparent;cursor:pointer;transition:all .18s;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--rust);color:var(--white);}
+  .btn-primary:hover{background:var(--rust-dark);transform:translateY(-1px);}
+  .btn-outline{border-color:var(--ink);color:var(--ink);}
+  .btn-outline:hover{background:var(--ink);color:var(--white);}
+  .btn-ghost{color:var(--ink);opacity:.8;}
+  .burger{display:none;font-size:26px;background:none;border:none;cursor:pointer;}
+  @media(max-width:860px){
+    .navlinks{display:none;}
+    .nav-cta .btn-outline{display:none;}
+    .burger{display:block;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:90px 0 70px;position:relative;
+  }
+  .eyebrow{
+    font-family:'Space Mono',monospace;font-size:13px;
+    color:var(--rust);letter-spacing:0.12em;text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:34px;height:2px;background:var(--rust);}
+  .hero h1{
+    font-size:clamp(42px,7vw,86px);
+    font-weight:700;color:var(--petrol);
+    max-width:820px;
+  }
+  .hero h1 em{font-style:normal;color:var(--rust);}
+  .hero p.lead{
+    max-width:520px;font-size:18px;color:var(--steel);margin-top:22px;
+  }
+  .hero-actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+  .btn-lg{padding:16px 28px;font-size:15px;}
+  .btn-wp{background:#1FA855;color:var(--white);}
+  .btn-wp:hover{background:#178A45;}
+
+  .hero-strip{
+    display:flex;gap:0;margin-top:64px;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .hero-strip div{
+    flex:1;padding:20px 0;text-align:center;
+    border-right:1px solid var(--line);
+  }
+  .hero-strip div:last-child{border-right:none;}
+  .hero-strip .num{font-family:'Oswald',sans-serif;font-size:30px;font-weight:600;color:var(--petrol);}
+  .hero-strip .lbl{font-size:12px;color:var(--steel);text-transform:uppercase;letter-spacing:0.06em;margin-top:4px;}
+  @media(max-width:640px){
+    .hero-strip{flex-wrap:wrap;}
+    .hero-strip div{flex:1 1 50%;border-bottom:1px solid var(--line);}
+  }
+
+  /* ---------- Section headings ---------- */
+  .section{padding:90px 0;}
+  .section-alt{background:var(--white);}
+  .sec-head{
+    display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
+    margin-bottom:48px;flex-wrap:wrap;
+  }
+  .sec-tag{
+    font-family:'Space Mono',monospace;font-size:12px;color:var(--rust);
+    letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;display:block;
+  }
+  .sec-head h2{font-size:clamp(28px,4vw,42px);color:var(--petrol);max-width:560px;}
+  .sec-head p{max-width:360px;color:var(--steel);font-size:15px;}
+
+  /* ---------- Hakkımızda ---------- */
+  .about-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+  }
+  .about-grid .ph{
+    aspect-ratio:4/3;background:var(--petrol);border-radius:6px;
+    display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.25);
+    font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:0.08em;text-transform:uppercase;
+    background-image:linear-gradient(135deg,var(--petrol),var(--petrol-2));
+    position:relative;overflow:hidden;
+  }
+  .ph::after{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(-45deg,rgba(255,255,255,0.04) 0 2px,transparent 2px 14px);
+  }
+  .about-grid p{color:var(--steel);margin-top:16px;font-size:15.5px;}
+  .checklist{list-style:none;margin-top:26px;display:grid;gap:12px;}
+  .checklist li{display:flex;gap:12px;align-items:flex-start;font-size:15px;}
+  .checklist li::before{
+    content:"";width:8px;height:8px;background:var(--rust);border-radius:50%;
+    margin-top:7px;flex-shrink:0;
+  }
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr;gap:36px;}}
+
+  /* ---------- Araçlar ---------- */
+  .cars-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:26px;
+  }
+  @media(max-width:900px){.cars-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:640px){.cars-grid{grid-template-columns:1fr;}}
+  .car-card{
+    background:var(--white);border:1px solid var(--line);border-radius:8px;overflow:hidden;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .car-card:hover{transform:translateY(-4px);box-shadow:0 16px 30px -14px rgba(16,38,46,0.25);}
+  .car-photo{
+    aspect-ratio:16/10;background:var(--sand-2);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--steel);font-family:'Oswald',sans-serif;font-size:13px;
+    text-transform:uppercase;letter-spacing:0.08em;
+  }
+  .car-body{padding:20px 22px 24px;}
+  .car-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .car-top h3{font-size:19px;color:var(--petrol);}
+  .plate{
+    font-family:'Space Mono',monospace;font-size:11px;background:var(--petrol);color:var(--white);
+    padding:4px 8px;border-radius:3px;letter-spacing:0.04em;white-space:nowrap;
+  }
+  .car-tags{display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap;}
+  .tag{
+    font-size:11.5px;color:var(--steel);border:1px solid var(--line);
+    padding:4px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:0.03em;
+  }
+  .car-price{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:14px;border-top:1px dashed var(--line);
+  }
+  .price-val{font-family:'Oswald',sans-serif;font-size:24px;color:var(--rust);}
+  .price-val small{font-family:'Work Sans',sans-serif;font-size:12px;color:var(--steel);text-transform:none;}
+  .car-price .btn{padding:9px 16px;font-size:12.5px;}
+
+  /* ---------- Hizmetler ---------- */
+  .services-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;
+  }
+  @media(max-width:860px){.services-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:480px){.services-grid{grid-template-columns:1fr;}}
+  .service{
+    background:var(--white);padding:32px 26px;
+  }
+  .service .ico{
+    width:42px;height:42px;border-radius:50%;background:var(--sand-2);
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px;
+    color:var(--rust);font-family:'Oswald',sans-serif;font-weight:600;
+  }
+  .service h3{font-size:16px;color:var(--petrol);margin-bottom:8px;letter-spacing:0.01em;}
+  .service p{font-size:13.5px;color:var(--steel);}
+
+  /* ---------- Depozito & Şartlar ---------- */
+  .terms-panel{
+    background:var(--petrol);color:var(--sand);border-radius:10px;
+    padding:48px 44px;display:grid;grid-template-columns:1fr 1fr;gap:40px;
+  }
+  @media(max-width:820px){.terms-panel{grid-template-columns:1fr;padding:36px 26px;}}
+  .terms-panel h2{color:var(--white);font-size:clamp(24px,3.4vw,32px);margin-bottom:14px;}
+  .terms-panel > div:first-child p{color:rgba(243,238,227,0.72);font-size:14.5px;max-width:420px;}
+  .terms-list{list-style:none;display:grid;gap:16px;}
+  .terms-list li{
+    display:flex;justify-content:space-between;gap:14px;
+    padding-bottom:14px;border-bottom:1px solid rgba(243,238,227,0.14);
+    font-size:14.5px;
+  }
+  .terms-list li span:first-child{color:rgba(243,238,227,0.6);}
+  .terms-list li span:last-child{font-family:'Space Mono',monospace;color:var(--sand);text-align:right;}
+
+  /* ---------- Galeri ---------- */
+  .gallery{
+    display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px;
+  }
+  .gallery div:nth-child(1){grid-column:span 2;grid-row:span 2;}
+  .gallery div:nth-child(4){grid-column:span 2;}
+  @media(max-width:760px){
+    .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px;}
+    .gallery div:nth-child(1){grid-column:span 2;grid-row:span 1;}
+  }
+  .gallery div{
+    background:linear-gradient(135deg,var(--sand-2),#DED2AF);
+    border-radius:6px;display:flex;align-items:center;justify-content:center;
+    color:var(--steel);font-family:'Oswald',sans-serif;font-size:12px;
+    text-transform:uppercase;letter-spacing:0.08em;
+  }
+
+  /* ---------- İletişim ---------- */
+  .contact-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:56px;
+  }
+  @media(max-width:860px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-info .item{
+    display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);
+  }
+  .contact-info .item .ico{
+    width:38px;height:38px;border-radius:50%;background:var(--petrol);color:var(--sand);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;
+  }
+  .contact-info .item h4{font-size:14px;text-transform:uppercase;letter-spacing:0.05em;color:var(--petrol);margin-bottom:3px;}
+  .contact-info .item p{font-size:14.5px;color:var(--steel);}
+  .quick-actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;}
+
+  form{display:grid;gap:14px;}
+  .field{display:grid;gap:6px;}
+  .field label{font-size:12.5px;text-transform:uppercase;letter-spacing:0.05em;color:var(--steel);}
+  .field input,.field select,.field textarea{
+    border:1.5px solid var(--line);background:var(--white);border-radius:5px;
+    padding:13px 14px;font-family:'Work Sans',sans-serif;font-size:14.5px;color:var(--ink);
+    outline:none;transition:border-color .15s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--rust);}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:480px){.field-row{grid-template-columns:1fr;}}
+  form .btn{margin-top:6px;justify-self:start;}
+  .form-note{font-size:12px;color:var(--steel);margin-top:2px;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:rgba(243,238,227,0.65);padding:50px 0 26px;}
+  .footer-top{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;
+    padding-bottom:30px;border-bottom:1px solid rgba(243,238,227,0.12);margin-bottom:24px;
+  }
+  .footer-top .logo{color:var(--sand);}
+  .foot-links{display:flex;gap:40px;flex-wrap:wrap;}
+  .foot-links div h5{font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--sand);margin-bottom:12px;}
+  .foot-links div a{display:block;font-size:14px;padding:4px 0;opacity:.8;}
+  .foot-bottom{display:flex;justify-content:space-between;font-size:12.5px;flex-wrap:wrap;gap:8px;}
+
+  /* ---------- WhatsApp floating button ---------- */
+  .wp-float{
+    position:fixed;bottom:22px;right:22px;z-index:60;
+    width:58px;height:58px;border-radius:50%;background:#1FA855;color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:26px;
+    box-shadow:0 10px 24px -6px rgba(31,168,85,0.55);
+    transition:transform .2s;
+  }
+  .wp-float:hover{transform:scale(1.08);}
+
+  /* mobile menu */
+  .mobile-menu{
+    display:none;position:fixed;inset:0;background:var(--petrol);z-index:100;
+    padding:26px 24px;flex-direction:column;
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu .close{align-self:flex-end;background:none;border:none;color:var(--sand);font-size:28px;cursor:pointer;}
+  .mobile-menu a{color:var(--sand);font-family:'Oswald',sans-serif;font-size:26px;text-transform:uppercase;padding:16px 0;border-bottom:1px solid rgba(243,238,227,0.15);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">ROTA<span>.</span></div>
+    <nav class="navlinks">
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a href="#araclar">Araçlar</a>
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#depozito">Depozito</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="tel:+905017045736" class="btn btn-outline">📞 Ara</a>
+      <a href="https://wa.me/+905017045736" class="btn btn-primary">WhatsApp</a>
+    </div>
+    <button class="burger" onclick="document.getElementById('mmenu').classList.add('open')">☰</button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mmenu">
+  <button class="close" onclick="document.getElementById('mmenu').classList.remove('open')">×</button>
+  <a href="#hakkimizda" onclick="document.getElementById('mmenu').classList.remove('open')">Hakkımızda</a>
+  <a href="#araclar" onclick="document.getElementById('mmenu').classList.remove('open')">Araçlar</a>
+  <a href="#hizmetler" onclick="document.getElementById('mmenu').classList.remove('open')">Hizmetler</a>
+  <a href="#depozito" onclick="document.getElementById('mmenu').classList.remove('open')">Depozito</a>
+  <a href="#galeri" onclick="document.getElementById('mmenu').classList.remove('open')">Galeri</a>
+  <a href="#iletisim" onclick="document.getElementById('mmenu').classList.remove('open')">İletişim</a>
+</div>
+
+<!-- HERO -->
+<section class="hero wrap">
+  <span class="eyebrow">Güvenilir Araç Kiralama</span>
+  <h1>Yolun her<br>anında <em>seninle.</em></h1>
+  <p class="lead">Ekonomik segmentten lüks segmente, günlük ve haftalık kiralama seçenekleriyle şehir içi ve şehirler arası her yolculuğa hazır araç filosu.</p>
+  <div class="hero-actions">
+    <a href="https://wa.me/+905017045736" class="btn btn-wp btn-lg">💬 WhatsApp'tan Rezervasyon</a>
+    <a href="tel:++905017045736" class="btn btn-outline btn-lg">📞 Hemen Ara</a>
+    <a href="#araclar" class="btn btn-ghost btn-lg">Araçları Gör →</a>
+  </div>
+  <div class="hero-strip">
+    <div><div class="num">40+</div><div class="lbl">Araç Filosu</div></div>
+    <div><div class="num">7/24</div><div class="lbl">Destek</div></div>
+    <div><div class="num">%0</div><div class="lbl">Gizli Ücret</div></div>
+    <div><div class="num">12+</div><div class="lbl">Yıllık Tecrübe</div></div>
+  </div>
+</section>
+
+<!-- HAKKIMIZDA -->
+<section class="section section-alt" id="hakkimizda">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="ph">Şirket Görseli</div>
+      <div>
+        <span class="sec-tag">Hakkımızda</span>
+        <h2 style="font-size:clamp(26px,3.6vw,38px);color:var(--petrol);">Şeffaf fiyat, bakımlı araç, hızlı teslimat</h2>
+        <p>12 yılı aşkın süredir bölgemizde araç kiralama hizmeti veriyoruz. Tüm araçlarımız düzenli bakımdan geçer, sigortalıdır ve teslimat öncesi detaylı kontrolden geçirilir.</p>
+        <ul class="checklist">
+          <li>Havalimanı ve otel adresine ücretsiz teslimat</li>
+          <li>Sınırsız kilometre seçeneği</li>
+          <li>Kaza ve hasar güvence paketleri</li>
+          <li>Kredi kartı veya nakit depozito imkânı</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARAÇLAR -->
+<section class="section" id="araclar">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">Filo</span>
+        <h2>Araçlar &amp; Fiyatlar</h2>
+      </div>
+      <p>Fiyatlar günlük kiralama, KDV dahil ve sezona göre değişkenlik gösterebilir. Kesin fiyat için WhatsApp'tan sorabilirsiniz.</p>
+    </div>
+
+    <div class="cars-grid">
+
+      <div class="car-card">
+        <div class="car-photo">Ekonomik Sınıf Görseli</div>
+        <div class="car-body">
+          <div class="car-top"><h3>Fiat Egea</h3><span class="plate">EKONOMİK</span></div>
+          <div class="car-tags"><span class="tag">Manuel</span><span class="tag">Dizel</span><span class="tag">5 Kişi</span></div>
+          <div class="car-price">
+            <div class="price-val">₺950<small>/gün</small></div>
+            <a href="https://wa.me/+905017045736?text=Merhaba%2C%20Fiat%20Egea%20i%C3%A7in%20bilgi%20almak%20istiyorum." class="btn btn-primary">Kirala</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card">
+        <div class="car-photo">Orta Sınıf Görseli</div>
+        <div class="car-body">
+          <div class="car-top"><h3>Renault Megane</h3><span class="plate">ORTA SINIF</span></div>
+          <div class="car-tags"><span class="tag">Otomatik</span><span class="tag">Dizel</span><span class="tag">5 Kişi</span></div>
+          <div class="car-price">
+            <div class="price-val">₺1.350<small>/gün</small></div>
+            <a href="https://wa.me/+905017045736?text=Merhaba%2C%20Renault%20Megane%20i%C3%A7in%20bilgi%20almak%20istiyorum." class="btn btn-primary">Kirala</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card">
+        <div class="car-photo">SUV Görseli</div>
+        <div class="car-body">
+          <div class="car-top"><h3>Hyundai Tucson</h3><span class="plate">SUV</span></div>
+          <div class="car-tags"><span class="tag">Otomatik</span><span class="tag">Dizel</span><span class="tag">5 Kişi</span></div>
+          <div class="car-price">
+            <div class="price-val">₺2.100<small>/gün</small></div>
+            <a href="https://wa.me/+905017045736?text=Merhaba%2C%20Hyundai%20Tucson%20i%C3%A7in%20bilgi%20almak%20istiyorum." class="btn btn-primary">Kirala</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card">
+        <div class="car-photo">Lüks Sınıf Görseli</div>
+        <div class="car-body">
+          <div class="car-top"><h3>Mercedes C200</h3><span class="plate">LÜKS</span></div>
+          <div class="car-tags"><span class="tag">Otomatik</span><span class="tag">Benzin</span><span class="tag">5 Kişi</span></div>
+          <div class="car-price">
+            <div class="price-val">₺3.400<small>/gün</small></div>
+            <a href="https://wa.me/+905017045736?text=Merhaba%2C%20Mercedes%20C200%20i%C3%A7in%20bilgi%20almak%20istiyorum." class="btn btn-primary">Kirala</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card">
+        <div class="car-photo">Minivan Görseli</div>
+        <div class="car-body">
+          <div class="car-top"><h3>Volkswagen Caddy</h3><span class="plate">MİNİVAN</span></div>
+          <div class="car-tags"><span class="tag">Manuel</span><span class="tag">Dizel</span><span class="tag">7 Kişi</span></div>
+          <div class="car-price">
+            <div class="price-val">₺1.700<small>/gün</small></div>
+            <a href="https://wa.me/+905017045736?text=Merhaba%2C%20Volkswagen%20Caddy%20i%C3%A7in%20bilgi%20almak%20istiyorum." class="btn btn-primary">Kirala</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="car-card">
+        <div class="car-photo">Elektrikli Görseli</div>
+        <div class="car-body">
+          <div class="car-top"><h3>Tesla Model 3</h3><span class="plate">ELEKTRİKLİ</span></div>
+          <div class="car-tags"><span class="tag">Otomatik</span><span class="tag">Elektrik</span><span class="tag">5 Kişi</span></div>
+          <div class="car-price">
+            <div class="price-val">₺2.800<small>/gün</small></div>
+            <a href="https://wa.me/+905017045736?text=Merhaba%2C%20Tesla%20Model%203%20i%C3%A7in%20bilgi%20almak%20istiyorum." class="btn btn-primary">Kirala</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HİZMETLER -->
+<section class="section section-alt" id="hizmetler">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">Neler Sunuyoruz</span>
+        <h2>Hizmetlerimiz</h2>
+      </div>
+    </div>
+    <div class="services-grid">
+      <div class="service">
+        <div class="ico">✓</div>
+        <h3>Tam Sigorta</h3>
+        <p>Tüm araçlarımız kasko ve trafik sigortalıdır, ekstra güvence paketleri mevcuttur.</p>
+      </div>
+      <div class="service">
+        <div class="ico">🚗</div>
+        <h3>Teslimat &amp; İade</h3>
+        <p>Havalimanı, otel veya adresinize ücretsiz teslimat ve iade seçeneği.</p>
+      </div>
+      <div class="service">
+        <div class="ico">🛠</div>
+        <h3>Yol Yardımı</h3>
+        <p>Kiralama süresi boyunca 7/24 arıza ve yol yardım hattı.</p>
+      </div>
+      <div class="service">
+        <div class="ico">📅</div>
+        <h3>Esnek Kiralama</h3>
+        <p>Günlük, haftalık ve aylık kiralama; erken iade ve uzatma imkânı.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOZİTO & ŞARTLAR -->
+<section class="section" id="depozito">
+  <div class="wrap">
+    <div class="terms-panel">
+      <div>
+        <span class="sec-tag" style="color:var(--rust);">Şartlar</span>
+        <h2>Depozito &amp; Kiralama Şartları</h2>
+        <p>Kiralama öncesi bilmeniz gereken temel koşullar aşağıda özetlenmiştir. Detaylı bilgi için bizimle iletişime geçebilirsiniz.</p>
+      </div>
+      <ul class="terms-list">
+        <li><span>Depozito (segmente göre)</span><span>₺3.000 – ₺8.000</span></li>
+        <li><span>Minimum yaş</span><span>21 yaş</span></li>
+        <li><span>Ehliyet süresi</span><span>En az 1 yıl</span></li>
+        <li><span>Kilometre sınırı</span><span>Sınırsız</span></li>
+        <li><span>Depozito iadesi</span><span>Araç tesliminde</span></li>
+        <li><span>Kabul edilen ödeme</span><span>Kredi Kartı / Nakit</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- GALERİ -->
+<section class="section section-alt" id="galeri">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">Filodan Kareler</span>
+        <h2>Galeri</h2>
+      </div>
+    </div>
+    <div class="gallery">
+      <div>Görsel 1</div>
+      <div>Görsel 2</div>
+      <div>Görsel 3</div>
+      <div>Görsel 4</div>
+      <div>Görsel 5</div>
+    </div>
+  </div>
+</section>
+
+<!-- İLETİŞİM -->
+<section class="section" id="iletisim">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">Bize Ulaşın</span>
+        <h2>İletişim</h2>
+      </div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="item">
+          <div class="ico">📍</div>
+          <div><h4>Adres</h4><p>Örnek Mahallesi, Örnek Caddesi No:1, Şehir Merkezi</p></div>
+        </div>
+        <div class="item">
+          <div class="ico">📞</div>
+          <div><h4>Telefon</h4><p>+90 500 000 00 00</p></div>
+        </div>
+        <div class="item">
+          <div class="ico">✉️</div>
+          <div><h4>E-posta</h4><p>info@rotarentacar.com</p></div>
+        </div>
+        <div class="item">
+          <div class="ico">🕐</div>
+          <div><h4>Çalışma Saatleri</h4><p>Her gün 07:00 – 23:00</p></div>
+        </div>
+        <div class="quick-actions">
+          <a href="https://wa.me/+905017045736" class="btn btn-wp">💬 WhatsApp</a>
+          <a href="tel:++905017045736" class="btn btn-outline">📞 Hemen Ara</a>
+        </div>
+      </div>
+
+      <form onsubmit="event.preventDefault(); alert('Mesajınız için teşekkürler! En kısa sürede dönüş yapacağız.');">
+        <div class="field-row">
+          <div class="field"><label>Ad Soyad</label><input type="text" required placeholder="Adınız Soyadınız"></div>
+          <div class="field"><label>Telefon</label><input type="tel" required placeholder="05XX XXX XX XX"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Alış Tarihi</label><input type="date" required></div>
+          <div class="field"><label>İade Tarihi</label><input type="date" required></div>
+        </div>
+        <div class="field">
+          <label>Araç Sınıfı</label>
+          <select>
+            <option>Ekonomik</option>
+            <option>Orta Sınıf</option>
+            <option>SUV</option>
+            <option>Lüks</option>
+            <option>Minivan</option>
+            <option>Elektrikli</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Mesajınız (opsiyonel)</label>
+          <textarea rows="3" placeholder="Eklemek istediğiniz notlar..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg">Rezervasyon Talebi Gönder</button>
+        <p class="form-note">Bu form demo amaçlıdır — gerçek gönderim için bir form servisi bağlanması gerekir.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="logo">ROTA<span style="color:var(--rust);">.</span></div>
+        <p style="max-width:260px;font-size:13.5px;margin-top:10px;">Şehir içi ve şehirler arası güvenilir araç kiralama hizmeti.</p>
+      </div>
+      <div class="foot-links">
+        <div>
+          <h5>Site</h5>
+          <a href="#hakkimizda">Hakkımızda</a>
+          <a href="#araclar">Araçlar</a>
+          <a href="#hizmetler">Hizmetler</a>
+        </div>
+        <div>
+          <h5>İletişim</h5>
+          <a href="tel:++905017045736">+90 500 000 00 00</a>
+          <a href="https://wa.me/+905017045736">WhatsApp</a>
+          <a href="mailto:info@rotarentacar.com">info@rotarentacar.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 ROTA Rent A Car. Tüm hakları saklıdır.</span>
+      <span>Örnek içerik — kendi bilgilerinizle değiştiriniz.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/+905017045736" class="wp-float" title="WhatsApp'tan yazın">💬</a>
+
+</body>
+</html>
